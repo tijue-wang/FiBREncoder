@@ -61,7 +61,8 @@ Place each checkpoint beside the corresponding script. The filenames below are l
 
 - Checkpoints must contain a `state_dict` matching the selected architecture and, for FiBRE, the core geometry and mode. Test scripts accept `--weights` to select an alternative checkpoint.
 - Calibration and reconstruction training start from scratch by default. FiBRE calibration uses `--precalib true --dir_precalib ./checkpoint.pth.tar` to load previously calibrated weights.
-- FiBREncoder uses `--pretrain true --dir_pretrain ./checkpoint.pth.tar` to load initial model weights. Neither weight-loading option restores the optimizer state.
+- FiBREncoder uses `--pretrain true --dir_pretrain ./checkpoint.pth.tar` to load initial model weights.
+- On the GPU used in our experiments, the inference demo typically completes within a few minutes, with an inference speed of approximately 29 frames per second (fps) for 1,440 × 1,440-pixel images.
 
 ## FiBRE parameter calibration
 
