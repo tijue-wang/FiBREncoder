@@ -55,7 +55,7 @@ Place each checkpoint beside the corresponding script. The filenames below are l
 
 | Model | Default local checkpoint | Notes |
 | --- | --- | --- |
-| FiBRE, `PropagaModel_MC`, `base_sc_g` | `FiBRE_forward/fibre_calibrated.pth.tar` | Requires calibrated forward-model parameters. |
+| FiBRE, `PropagaModel_MC`, `base_xt_sc_g` | `FiBRE_forward/fibre_calibrated.pth.tar` | Requires calibrated forward-model parameters. |
 | Single-input FiBREncoder, `Unet_ULMamba` | `FiBREncoder_in_silico/fibrencoder_1_input.pth.tar` | Requires a matching single-input U-Net–Mamba checkpoint. |
 | Nine-input FiBREncoder, `Unet_ULMamba_multi_inputs` | `FiBREncoder_in_silico/fibrencoder_9_input.pth.tar` | U-Net–Mamba reconstruction weights are provided on Zenodo; select a checkpoint matching this architecture. |
 
@@ -76,7 +76,7 @@ calibration_data/
 ```
 
 - HR images are inputs; measured MCF images are calibration targets. Calibration paths can be overridden using `--dir_XCalib` and `--dir_ZCalib`.
-- The default core geometry is `corePos_1440_25_light.mat`, and the default model is `PropagaModels_exp_v2_2.PropagaModel_MC` with mode `base_sc_g`.
+- The default core geometry is `corePos_1440_25_light.mat`, and the default model is `PropagaModels_exp_v2_2.PropagaModel_MC` with mode `base_xt_sc_g`.
 - Use `calib.py` to calibrate FiBRE parameters and `test.py` to evaluate simulation fidelity against measured fiber images. Calibration checkpoints are saved in `FiBRE_forward/saved_models/` and can be selected for evaluation using `--weights`.
 
 ## FiBREncoder training
@@ -95,8 +95,8 @@ training_data/
 
 - Single-input `train.py` trains U-Net–Mamba using `X0`.
 - Nine-input `train_9_input.py` trains its multi-input variant using all nine input directories (`X0`–`X8`).
-- `HR_Train_80k` is the default folder name; paths can be overridden for datasets of other sizes.
-- Nine-input training additionally evaluates the supplied experimental paper-tissue example for validation and model selection, rather than as an independent held-out test set.
+- `HR_Train_80k` is the default folder name. The 80,000 training images were generated from a publicly available dataset of 10,000 images through data augmentation (flipping and rotation). 
+- Nine-input training additionally evaluates the supplied experimental paper tissue example for validation and model selection.
 
 Both single-input and nine-input models require the Mamba CUDA dependencies and a compatible NVIDIA GPU.
 
