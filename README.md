@@ -6,7 +6,7 @@ FiBRE models image formation through a multi-core fiber. FiBREncoder learns imag
 
 1. Calibrate FiBRE parameters against paired calibration images using `FiBRE_forward/calib.py`.
 2. Evaluate simulation fidelity against measured fiber images using `FiBRE_forward/test.py`.
-3. Use FiBRE with calibrated parameters to generate reconstruction training pairs offline. The forward inference principle is the same as in `FiBRE_forward/test.py`; a separate data-generation script is not included.
+3. Use FiBRE with calibrated parameters to generate reconstruction training pairs offline. The forward inference principle is the same as in `FiBRE_forward/test.py`.
 4. Train a single-input or nine-input reconstruction network using `FiBREncoder_in_silico/train.py` or `train_9_input.py`.
 5. Evaluate reconstruction using `test.py` or `test_9_input.py`.
 
@@ -59,7 +59,9 @@ Place each checkpoint beside the corresponding script. The filenames below are l
 | Single-input FiBREncoder, `Unet_ULMamba` | `FiBREncoder_in_silico/fibrencoder_1_input.pth.tar` | Requires a matching single-input U-Net–Mamba checkpoint. |
 | Nine-input FiBREncoder, `Unet_ULMamba_multi_inputs` | `FiBREncoder_in_silico/fibrencoder_9_input.pth.tar` | U-Net–Mamba reconstruction weights are provided on Zenodo; select a checkpoint matching this architecture. |
 
-Checkpoints must contain a `state_dict` matching the selected architecture and, for FiBRE, the core geometry and mode. Test scripts accept `--weights` to select another filename. Calibration and reconstruction training start from scratch by default. FiBRE calibration uses `--precalib true --dir_precalib ./checkpoint.pth.tar` to load previously calibrated weights; FiBREncoder uses `--pretrain true --dir_pretrain ./checkpoint.pth.tar` to load initial model weights. This option does not restore the optimizer state.
+- Checkpoints must contain a `state_dict` matching the selected architecture and, for FiBRE, the core geometry and mode. Test scripts accept `--weights` to select an alternative checkpoint.
+- Calibration and reconstruction training start from scratch by default. FiBRE calibration uses `--precalib true --dir_precalib ./checkpoint.pth.tar` to load previously calibrated weights.
+- FiBREncoder uses `--pretrain true --dir_pretrain ./checkpoint.pth.tar` to load initial model weights. Neither weight-loading option restores the optimizer state.
 
 ## FiBRE parameter calibration
 
@@ -73,9 +75,9 @@ calibration_data/
   MCF_Valid/small/
 ```
 
-HR images are inputs; measured MCF images are calibration targets. Override calibration paths with `--dir_XCalib` and `--dir_ZCalib`. The default core geometry is `corePos_1440_25_light.mat`. The default model is `PropagaModels_exp_v2_2.PropagaModel_MC` with mode `base_sc_g`.
-
-Use `calib.py` to calibrate FiBRE parameters and `test.py` to evaluate simulation fidelity against measured fiber images. Calibration checkpoints are saved in `FiBRE_forward/saved_models/`. A selected checkpoint can be loaded for evaluation using the `--weights` argument.
+- HR images are inputs; measured MCF images are calibration targets. Calibration paths can be overridden using `--dir_XCalib` and `--dir_ZCalib`.
+- The default core geometry is `corePos_1440_25_light.mat`, and the default model is `PropagaModels_exp_v2_2.PropagaModel_MC` with mode `base_sc_g`.
+- Use `calib.py` to calibrate FiBRE parameters and `test.py` to evaluate simulation fidelity against measured fiber images. Calibration checkpoints are saved in `FiBRE_forward/saved_models/` and can be selected for evaluation using `--weights`.
 
 ## FiBREncoder training
 
@@ -91,10 +93,15 @@ training_data/
     X0/ ... X8/
 ```
 
-Single-input `train.py` trains U-Net–Mamba from `X0`; nine-input `train_9_input.py` trains its multi-input variant from all nine input directories. `HR_Train_80k` is the default folder name; paths may be overridden for datasets of other sizes. Nine-input training additionally evaluates the supplied experimental paper-tissue example; this example is used for validation/model selection and is not an independent held-out test set.
+- Single-input `train.py` trains U-Net–Mamba using `X0`.
+- Nine-input `train_9_input.py` trains its multi-input variant using all nine input directories (`X0`–`X8`).
+- `HR_Train_80k` is the default folder name; paths can be overridden for datasets of other sizes.
+- Nine-input training additionally evaluates the supplied experimental paper-tissue example for validation and model selection, rather than as an independent held-out test set.
 
 Both single-input and nine-input models require the Mamba CUDA dependencies and a compatible NVIDIA GPU.
 
 ### NOTE
 
 > This project is still under active development and documentation updates. Stay tuned for more updates!
+>
+> For any questions, feedback, or suggestions, please contact us at [tijue.wang@tu-dresden.de](mailto:tijue.wang@tu-dresden.de).
