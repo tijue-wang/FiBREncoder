@@ -12,7 +12,7 @@ FiBRE models image formation through a multi-core fiber. FiBREncoder learns imag
 
 ## Environment
 
-Target environment: **Python 3.10**, **PyTorch 2.0.1**, and **torchvision 0.15.2**.
+Tested environment: **Kubuntu 20.04**, **Python 3.10**, **PyTorch 2.0.1**, and **torchvision 0.15.2**.
 
 See [requirements.md](requirements.md) for the complete dependency list and installation commands, including the Mamba dependencies for both reconstruction networks.
 
@@ -75,16 +75,7 @@ calibration_data/
 
 HR images are inputs; measured MCF images are calibration targets. Override calibration paths with `--dir_XCalib` and `--dir_ZCalib`. The default core geometry is `corePos_1440_25_light.mat`. The default model is `PropagaModels_exp_v2_2.PropagaModel_MC` with mode `base_sc_g`.
 
-```bash
-python FiBRE_forward/calib.py
-python FiBRE_forward/test.py
-```
-
-Calibration checkpoints are written to `FiBRE_forward/saved_models/`. Pass a selected checkpoint to testing, for example:
-
-```bash
-python FiBRE_forward/test.py --weights saved_models/net_epoch_100.pth.tar
-```
+Use `calib.py` to calibrate FiBRE parameters and `test.py` to evaluate simulation fidelity against measured fiber images. Calibration checkpoints are saved in `FiBRE_forward/saved_models/`. A selected checkpoint can be loaded for evaluation using the `--weights` argument.
 
 ## FiBREncoder training
 
@@ -102,12 +93,7 @@ training_data/
 
 Single-input `train.py` trains U-Net–Mamba from `X0`; nine-input `train_9_input.py` trains its multi-input variant from all nine input directories. `HR_Train_80k` is the default folder name; paths may be overridden for datasets of other sizes. Nine-input training additionally evaluates the supplied experimental paper-tissue example; this example is used for validation/model selection and is not an independent held-out test set.
 
-```bash
-python FiBREncoder_in_silico/train.py --num_GPUs 1
-python FiBREncoder_in_silico/train_9_input.py --num_GPUs 1 --save_path ./saved_models_9/
-```
-
-Both single-input and nine-input models require the Mamba CUDA dependencies and a compatible NVIDIA GPU. Checkpoints are written to `saved_models/` by default; use different `--save_path` directories for separate runs.
+Both single-input and nine-input models require the Mamba CUDA dependencies and a compatible NVIDIA GPU.
 
 ### NOTE
 
