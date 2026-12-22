@@ -2,6 +2,9 @@
 
 FiBRE models image formation through a multi-core fiber. FiBREncoder learns image reconstruction from training pairs generated in silico using a calibrated FiBRE forward model.
 
+**Preprint:** [arXiv:2612.35066](https://arxiv.org/abs/2612.35066) | [PDF](https://arxiv.org/pdf/2612.35066)
+
+
 ## Workflow
 
 1. Calibrate FiBRE parameters against paired calibration images using `FiBRE_forward/calib.py`.
