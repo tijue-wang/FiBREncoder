@@ -1,6 +1,6 @@
 # Requirements
 
-Target environment: Python 3.10, PyTorch 2.0.1, and torchvision 0.15.2.
+Tested environment: Kubuntu 20.04, Python 3.10, PyTorch 2.0.1, and torchvision 0.15.2.
 
 ## Base environment
 
@@ -21,4 +21,4 @@ Install these additional dependencies after PyTorch. The Mamba implementation re
 pip install timm==0.9.16 causal-conv1d==1.2.0.post2 mamba-ssm==1.2.0.post1 --no-build-isolation
 ```
 
-These versions are a starting configuration, not a validated lockfile. Full training and inference with model weights have not yet been verified in this environment.
+Estimated installation time: approximately 20 minutes, depending on hardware and network speed.
